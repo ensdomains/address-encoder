@@ -83,6 +83,7 @@ The following coins are supported:
 | 5         | dash  | Dash           | base58check P2PKH and P2SH                                         |
 | 6         | ppc   | Peercoin       | base58check P2PKH and P2SH                                         |
 | 7         | nmc   | Namecoin       | base58check                                                        |
+| 13        | mzc   | MazaCoin       | base58check P2PKH and P2SH, and bech32 segwit                      |
 | 14        | via   | Viacoin        | base58check P2PKH and P2SH                                         |
 | 20        | dgb   | DigiByte       | base58check P2PKH and P2SH, and bech32 segwit                      |
 | 22        | mona  | Monacoin       | base58check P2PKH and P2SH, and bech32 segwit                      |
