@@ -67,11 +67,11 @@ test('rejects wrong Base58Check versions and payload sizes', () => {
 })
 
 test.each([
-  '76a913' + '00'.repeat(20) + '88ac',
-  'a913' + '00'.repeat(20) + '87',
-  '0014' + '00'.repeat(19),
-  '0013' + '00'.repeat(19),
-  '5120' + '00'.repeat(32),
+  `76a913${'00'.repeat(20)}88ac`,
+  `a913${'00'.repeat(20)}87`,
+  `0014${'00'.repeat(19)}`,
+  `0013${'00'.repeat(19)}`,
+  `5120${'00'.repeat(32)}`,
 ])('rejects malformed or unsupported script %s', (script) => {
   expect(() => encodeMzcAddress(hexToBytes(script))).toThrow()
 })
