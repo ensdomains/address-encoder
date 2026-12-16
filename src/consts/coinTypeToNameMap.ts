@@ -97,6 +97,7 @@ export const nonEvmCoinTypeToNameMap = Object.freeze({
   '5': ['dash', 'Dash'],
   '6': ['ppc', 'Peercoin'],
   '7': ['nmc', 'Namecoin'],
+  '13': ['mzc', 'MazaCoin'],
   '14': ['via', 'Viacoin'],
   '20': ['dgb', 'DigiByte'],
   '22': ['mona', 'Monacoin'],
