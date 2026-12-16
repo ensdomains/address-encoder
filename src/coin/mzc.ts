@@ -46,7 +46,8 @@ export const decodeMzcAddress = (text: string) => {
   const script = checkScript(decode(text))
   const expected = script[0] === 0 ? text.toLowerCase() : text
   // Reject noncanonical inputs, including bech32m for witness version 0.
-  if (encode(script) !== expected) throw new Error('Unrecognised address format')
+  if (encode(script) !== expected)
+    throw new Error('Unrecognised address format')
   return script
 }
 
