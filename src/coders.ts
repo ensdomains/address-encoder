@@ -110,6 +110,7 @@ export {
   decodeTomoLegacyAddress,
   encodeTomoLegacyAddress,
 } from './coin/tomoLegacy.js'
+export { decodeTriAddress, encodeTriAddress } from './coin/tri.js'
 export { decodeTrxAddress, encodeTrxAddress } from './coin/trx.js'
 export {
   decodeTtLegacyAddress,

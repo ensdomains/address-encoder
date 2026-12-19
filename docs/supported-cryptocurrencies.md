@@ -149,6 +149,7 @@ The following coins are supported:
 | 1729      | xtz   | Tezos          | base58check                                                        |
 | 1815      | ada   | Cardano        | base58, no check + crc32-checksum and bech32                       |
 | 1991      | sc    | Sia            | blake2b checksum                                                   |
+| 2223      | tri   | Triangles      | base58check                                                        |
 | 2301      | qtum  | QTUM           | base58check                                                        |
 | 2303      | gxc   | GXChain        | base58 + ripemd160-checksum                                        |
 | 2305      | ela   | Elastos        | base58                                                             |
