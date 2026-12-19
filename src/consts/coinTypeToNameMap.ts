@@ -172,6 +172,7 @@ export const nonEvmCoinTypeToNameMap = Object.freeze({
   '1729': ['xtz', 'Tezos'],
   '1815': ['ada', 'Cardano'],
   '1991': ['sc', 'Sia'],
+  '2223': ['tri', 'Triangles'],
   '2301': ['qtum', 'QTUM'],
   '2303': ['gxc', 'GXChain'],
   '2305': ['ela', 'Elastos'],
