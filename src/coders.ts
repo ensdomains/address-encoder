@@ -14,6 +14,7 @@ export { decodeBtcAddress, encodeBtcAddress } from './coin/btc.js'
 export { decodeBtgAddress, encodeBtgAddress } from './coin/btg.js'
 export { decodeBtmAddress, encodeBtmAddress } from './coin/btm.js'
 export { decodeBtsAddress, encodeBtsAddress } from './coin/bts.js'
+export { decodeBvtAddress, encodeBvtAddress } from './coin/bvt.js'
 export {
   decodeCeloLegacyAddress,
   encodeCeloLegacyAddress,

@@ -152,6 +152,7 @@ The following coins are supported:
 | 2301      | qtum  | QTUM           | base58check                                                        |
 | 2303      | gxc   | GXChain        | base58 + ripemd160-checksum                                        |
 | 2305      | ela   | Elastos        | base58                                                             |
+| 2702      | bvt   | BitVault       | base58check P2PKH and P2SH, and bech32 segwit                      |
 | 2718      | nas   | Nebulas        | base58 + sha3-256-checksum                                         |
 | 3030      | hbar  | Hedera HBAR    | custom                                                             |
 | 4218      | iota  | IOTA           | iotaBech32                                                         |

@@ -175,6 +175,7 @@ export const nonEvmCoinTypeToNameMap = Object.freeze({
   '2301': ['qtum', 'QTUM'],
   '2303': ['gxc', 'GXChain'],
   '2305': ['ela', 'Elastos'],
+  '2702': ['bvt', 'BitVault'],
   '2718': ['nas', 'Nebulas'],
   '3030': ['hbar', 'Hedera HBAR'],
   '4218': ['iota', 'IOTA'],
