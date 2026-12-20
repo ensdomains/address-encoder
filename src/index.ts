@@ -50,8 +50,9 @@ export const getCoderByCoinName = <
   const format = formats[name as keyof typeof formats]
   if (!format) {
     // EVM coin
+    if (!Object.hasOwn(coinNameToTypeMap, name))
+      throw new Error(`Unsupported coin: ${name}`)
     const coinType = coinNameToTypeMap[name as EvmCoinName]
-    if (!coinType) throw new Error(`Unsupported coin: ${name}`)
 
     const evmChainId = coinTypeToEvmChainId(coinType)
     const ethFormat = formats.eth
@@ -71,8 +72,10 @@ export const getCoderByCoinType = <
 >(
   coinType: TCoinType,
 ): GetCoderByCoinType<TCoinType> => {
-  const names =
-    coinTypeToNameMap[String(coinType) as keyof typeof coinTypeToNameMap]
+  const coinTypeKey = String(coinType)
+  const names = Object.hasOwn(coinTypeToNameMap, coinTypeKey)
+    ? coinTypeToNameMap[coinTypeKey as keyof typeof coinTypeToNameMap]
+    : undefined
   // https://docs.ens.domains/ens-improvement-proposals/ensip-11-evmchain-address-resolution
 
   if (coinType >= SLIP44_MSB) {
