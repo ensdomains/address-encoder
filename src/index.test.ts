@@ -95,3 +95,12 @@ test.each(evmCoinTypes)('getCoderByCoinType(%d)', (coinType) => {
   expect(coder.encode).toBeFunction()
   expect(coder.decode).toBeFunction()
 })
+
+it('rejects Object.prototype property names in getCoderByCoinName and getCoderByCoinType', () => {
+  for (const name of ['toString', 'constructor', 'valueOf', '__proto__']) {
+    expect(() => getCoderByCoinName(name)).toThrow(`Unsupported coin: ${name}`)
+    expect(() => getCoderByCoinType(name as any)).toThrow(
+      `Unsupported coin type: ${name}`,
+    )
+  }
+})
