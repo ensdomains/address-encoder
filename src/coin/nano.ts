@@ -59,9 +59,20 @@ export const encodeNanoAddress = (source: Uint8Array): string => {
   const checksumEncoded = base32Nano.encode(checksum)
   return `nano_${encoded}${checksumEncoded}`
 }
+// `xrb_` is the legacy prefix of the same address. The first character holds
+// four padding bits and the top bit of the key, so only `1` and `3` are valid.
+const nanoAddressRegex =
+  /^(?:nano|xrb)_([13][13456789abcdefghijkmnopqrstuwxyz]{59})$/
+
 export const decodeNanoAddress = (source: string): Uint8Array => {
-  const decoded = base32Nano.decode(source.slice(5))
-  return Uint8Array.from(decoded.slice(0, -5))
+  const match = nanoAddressRegex.exec(source)
+  if (!match) throw new Error('Unrecognised address format')
+  const decoded = base32Nano.decode(match[1])
+  const publicKey = Uint8Array.from(decoded.slice(0, -5))
+  const checksum = blake2b(publicKey, { dkLen: 5 }).reverse()
+  if (!checksum.every((byte, i) => byte === decoded[32 + i]))
+    throw new Error('Invalid checksum')
+  return publicKey
 }
 
 export const nano = {
